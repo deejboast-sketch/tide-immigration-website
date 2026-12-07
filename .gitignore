@@ -1,0 +1,9 @@
+# Build / tool output
+.cloudflare/
+node_modules/
+*.zip
+
+# Local editor / preview settings
+.claude/
+.DS_Store
+Thumbs.db
