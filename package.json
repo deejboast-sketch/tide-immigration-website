@@ -1,5 +1,0 @@
-{
-  "name": "tide-immigration",
-  "private": true,
-  "scripts": { "build": "node src/build.js" }
-}

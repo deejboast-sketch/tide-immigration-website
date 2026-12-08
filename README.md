@@ -20,3 +20,6 @@ A fast static website with no framework and no backend. It works on any host. Fo
 - Confirm the opening hours. They are in `SITE.hours` and in the office-status logic in `site/js/main.js`.
 - Add the official IAA logo and your IAA registration number to the footer badge, as the IAA requires.
 - Have an adviser review the service content against the current Immigration Rules.
+
+## Deploying with Coolify / Railpack
+The `Staticfile` in the project root tells Railpack this is a static site and to serve the `site/` folder through Caddy. That gives you clean URLs (`/contact` as well as `/contact.html`) and the custom 404 page. There's no `package.json` on purpose: if one is present, Railpack treats the project as a Node app instead.
