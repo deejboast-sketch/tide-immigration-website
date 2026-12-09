@@ -10,8 +10,8 @@ const CFG = {
   phoneHref: "tel:+442039377910",
   waNumber: "447950794242",
   // Google Ads conversion (fill in once the conversion action exists): "AW-XXXXXXXXX" and its label
-  adsId: "",
-  leadLabel: "",
+  adsId: "AW-16884388958",
+  leadLabel: "mIAlCI2i6sgdEN6ojfM-",
   callLabel: "",
 };
 
