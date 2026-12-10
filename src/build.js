@@ -33,6 +33,8 @@ const SITE = {
 const WA_LINK = (text) => `https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(text || "Hello Tide Immigration, I would like some advice about my visa.")}`;
 
 const OUT = path.join(__dirname, "..", "site");
+/* cache-busting: changes whenever the CSS or JS changes */
+const ASSET_V = require("crypto").createHash("md5").update(fs.readFileSync(path.join(OUT, "css/style.css")) + fs.readFileSync(path.join(OUT, "js/main.js"))).digest("hex").slice(0, 8);
 
 /* ======== Icons ======== */
 const I = {
@@ -269,7 +271,7 @@ function page({ root = "", file, title, description, active, body, schema }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}css/style.css">
+<link rel="stylesheet" href="${root}css/style.css?v=${ASSET_V}">
 <script type="application/ld+json">${JSON.stringify(orgSchema)}</script>
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head>
@@ -279,7 +281,7 @@ ${header(root, active)}
 ${body}
 </main>
 ${footer(root)}
-<script src="${root}js/main.js" defer></script>
+<script src="${root}js/main.js?v=${ASSET_V}" defer></script>
 </body>
 </html>
 `;
