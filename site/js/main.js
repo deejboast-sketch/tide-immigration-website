@@ -210,10 +210,11 @@
     var key = btn.getAttribute("data-key");
     opts.forEach(function (o) { var on = o === btn; o.classList.toggle("active", on); o.setAttribute("aria-checked", on ? "true" : "false"); });
     frames.forEach(function (f) { f.classList.toggle("is-hidden", f.getAttribute("data-key") !== key); });
+    frames[0].parentNode.classList.add("has-choice");
     if (scroll) frames[0].parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   opts.forEach(function (btn) {
-    btn.addEventListener("click", function () { pick(btn, window.innerWidth < 640); });
+    btn.addEventListener("click", function () { pick(btn, true); });
   });
   var want = (location.hash.split("-")[1] || new URLSearchParams(location.search).get("meeting") || "").toLowerCase();
   opts.forEach(function (btn) { if (btn.getAttribute("data-key") === want) pick(btn, false); });
