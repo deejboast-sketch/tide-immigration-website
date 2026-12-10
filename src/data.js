@@ -669,7 +669,7 @@ const insights = [
 
 const faqs = [
   { group: "Getting started", items: [
-    ["How do I get started?", "Simply call our office on 020 3937 7910 or send us a WhatsApp message. We'll have an initial conversation about your circumstances and explain your options and next steps."],
+    ["How do I get started?", "Simply call our office on 020 4621 5752 or send us a WhatsApp message. We'll have an initial conversation about your circumstances and explain your options and next steps."],
     ["Do you offer fixed fees?", "Yes. After understanding your case, we provide a clear, fixed professional fee in writing before any work begins, so there are no surprises. Home Office fees are separate and set by the government."],
     ["Can you help if I'm outside the UK?", "Absolutely. We regularly help clients applying from overseas. Consultations can take place by phone, video call or WhatsApp."],
     ["Which languages do you speak?", "Please ask when you call — we'll do our best to arrange support in your preferred language."],

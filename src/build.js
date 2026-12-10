@@ -9,10 +9,10 @@ const SITE = {
   name: "Tide Immigration Services",
   short: "Tide Immigration",
   url: "https://www.tideimmigration.com", // used for canonical / sitemap
-  phoneDisplay: "020 3937 7910",
-  phoneHref: "tel:+442039377910",
-  waNumber: "447950794242",
-  waDisplay: "+44 7950 794242",
+  phoneDisplay: "020 4621 5752",
+  phoneHref: "tel:+442046215752",
+  waNumber: "442046215752",
+  waDisplay: "+44 20 4621 5752",
   email: "enquiries@tideimmigration.com",
   complaintsEmail: "complaints@tideimmigration.com",
   googleReviewsUrl: "", // paste your Google Business reviews link to show a "Read more on Google" button
@@ -234,7 +234,7 @@ function page({ root = "", file, title, description, active, body, schema }) {
     "@type": "LegalService",
     name: SITE.name,
     url: SITE.url,
-    telephone: "+44 20 3937 7910",
+    telephone: "+44 20 4621 5752",
     email: SITE.email,
     areaServed: "GB",
     address: [
@@ -342,7 +342,7 @@ const pages = [];
 pages.push({
   file: "index.html",
   title: "Tide Immigration Services | UK Immigration Advisers in Watford & Slough",
-  description: "IAA-regulated UK immigration advisers helping individuals, families and businesses with visas, settlement, citizenship and sponsor licences. Call 020 3937 7910.",
+  description: "IAA-regulated UK immigration advisers helping individuals, families and businesses with visas, settlement, citizenship and sponsor licences. Call 020 4621 5752.",
   active: "home",
   body: (root) => `
 <section class="hero">
@@ -544,8 +544,8 @@ function audiencePage(audience) {
     file: `${audience}.html`,
     title: isP ? "Personal Immigration Services | Tide Immigration" : "Business Immigration Services | Tide Immigration",
     description: isP
-      ? "Visas for study, work, family, settlement, citizenship and complex human rights cases. Speak to an IAA-regulated adviser on 020 3937 7910."
-      : "Sponsor licences, Skilled Worker, Scale-up, Global Talent and Innovator Founder visas for UK businesses. Call 020 3937 7910.",
+      ? "Visas for study, work, family, settlement, citizenship and complex human rights cases. Speak to an IAA-regulated adviser on 020 4621 5752."
+      : "Sponsor licences, Skilled Worker, Scale-up, Global Talent and Innovator Founder visas for UK businesses. Call 020 4621 5752.",
     active: audience,
     body: (root) => `
 <section class="page-hero">
@@ -829,8 +829,8 @@ pages.push({
 const serviceOptions = Object.entries(services).map(([k, v]) => `<option value="${k}">${esc(v.title)}</option>`).join("");
 pages.push({
   file: "contact.html",
-  title: "Contact Us | Tide Immigration Services — 020 3937 7910",
-  description: "Call Tide Immigration on 020 3937 7910, WhatsApp +44 7950 794242, or visit our Watford and Slough offices.",
+  title: "Contact Us | Tide Immigration Services — 020 4621 5752",
+  description: "Call Tide Immigration on 020 4621 5752, WhatsApp +44 20 4621 5752, or visit our Watford and Slough offices.",
   active: "contact",
   body: (root) => `
 <section class="page-hero">

@@ -13,8 +13,8 @@ A fast static website with no framework and no backend. It works on any host. Fo
 2. Run `node src/build.js` to rebuild every HTML page in `site/`.
 
 ## Contact points
-- Call to action: `tel:+442039377910` (020 3937 7910), in the header, the hero, every page's CTA, and the sticky bar on mobile.
-- WhatsApp: `https://wa.me/447950794242`, used by the floating button, the mobile bar and the service pages (each one pre-fills a message about that service). The contact form also sends through WhatsApp.
+- Call to action: `tel:+442046215752` (020 4621 5752), in the header, the hero, every page's CTA, and the sticky bar on mobile.
+- WhatsApp: `https://wa.me/442046215752`, used by the floating button, the mobile bar and the service pages (each one pre-fills a message about that service). The contact form also sends through WhatsApp.
 
 ## Before going live
 - Confirm the opening hours. They are in `SITE.hours` and in the office-status logic in `site/js/main.js`.

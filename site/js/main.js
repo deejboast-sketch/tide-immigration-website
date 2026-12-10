@@ -1,7 +1,7 @@
 /* Tide Immigration Services — site interactions */
 (function () {
   "use strict";
-  var WA_NUMBER = "447950794242";
+  var WA_NUMBER = "442046215752";
   var EMAIL = document.documentElement.getAttribute("data-email") || "";
 
   var header = document.querySelector(".site-header");
