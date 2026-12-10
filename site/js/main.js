@@ -212,12 +212,15 @@
     btn.classList.add("active"); btn.setAttribute("aria-checked", "true");
     var cal = btn.getAttribute("data-cal");
     if (frame.src.indexOf(cal) === -1) {
-      frame.id = cal + "_book";
-      frame.style.height = "";
       frame.src = base + cal;
     }
     if (scroll) frame.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  window.addEventListener("message", function (e) {
+    if (!/leadconnectorhq|msgsndr/.test(e.origin)) return;
+    var d = e.data;
+    if (Array.isArray(d) && d[0] === "highlevel.setHeight" && d[1] && d[1].height) frame.style.height = (d[1].height + 10) + "px";
+  });
   opts.forEach(function (btn) {
     btn.addEventListener("click", function () { pick(btn, window.innerWidth < 640); });
   });
