@@ -858,13 +858,15 @@ pages.push({
     <div class="section-head center" style="margin-bottom:36px"><span class="eyebrow center">Book a consultation</span><h2>Choose how you'd like to <span class="serif">meet</span></h2><p>Pick an online meeting or one of our offices, then choose a time that suits you. You'll get a confirmation by email straight away.</p></div>
     <div class="book-card reveal">
       <div class="book-step"><span class="step-no">1</span><span>Where would you like to meet?</span></div>
-      <div class="book-options" role="radiogroup" aria-label="Meeting type">
-        ${SITE.booking.map((b, i) => `<button type="button" class="book-opt" role="radio" aria-checked="false" data-cal="${b.cal}" data-key="${b.key}"><span class="ico">${I[b.icon]}</span><span class="txt"><strong>${b.label}</strong><small>${b.sub}</small></span><span class="tick">${I.check}</span></button>`).join("")}
+      <div class="book-options">
+        ${SITE.booking.map((b, i) => `<button type="button" class="book-opt" data-cal="${b.cal}" data-label="${b.label}" data-key="${b.key}"><span class="ico">${I[b.icon]}</span><span class="txt"><strong>${b.label}</strong><small>${b.sub}</small></span><span class="go">${I.arrow}</span></button>`).join("")}
       </div>
-      <div class="book-step"><span class="step-no">2</span><span>Choose a date and time</span></div>
-      <div class="book-frame">
-        <div class="book-empty">${I.arrow}<span>Choose where you'd like to meet above and the available times will appear here.</span></div>
-        ${SITE.booking.map((b, i) => `<div class="book-pane is-hidden" data-key="${b.key}" data-src="${SITE.bookingBase}${b.cal}" data-title="Book a consultation: ${b.label}"></div>`).join("")}
+      <div class="book-modal" id="book-modal" hidden>
+        <div class="book-modal-backdrop" data-close></div>
+        <div class="book-modal-box" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+          <div class="book-modal-head"><div><small>Step 2 · Choose a date and time</small><strong id="book-modal-title">Book a consultation</strong></div><button type="button" class="book-modal-close" data-close aria-label="Close">&times;</button></div>
+          <div class="book-modal-body"><div class="book-loading"><i></i>Loading available times…</div><iframe id="book-modal-frame" title="Book a consultation with Tide Immigration" data-base="${SITE.bookingBase}"></iframe></div>
+        </div>
       </div>
       <p class="book-note">${I.lock}<span>Your details are only used to arrange your consultation. See our <a href="${root}privacy.html">privacy policy</a>.</span></p>
     </div>

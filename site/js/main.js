@@ -201,60 +201,32 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
 
-/* Booking: load the GHL calendar for the chosen meeting type */
+/* Booking: open the GHL calendar for the chosen meeting type in a pop-up */
 (function () {
   var opts = document.querySelectorAll(".book-opt");
-  var panes = document.querySelectorAll(".book-pane");
-  if (!opts.length || !panes.length) return;
-  var wrap = panes[0].parentNode;
-  /* GHL's own embed helper keeps each calendar the right size */
-  var resizerReady = false, queue = [];
-  var resizerLoaded = false;
-  function withResizer(fn) {
-    if (resizerLoaded) return fn(resizerReady);
-    queue.push(fn);
-    if (queue.length > 1) return;
-    var s = document.createElement("script");
-    s.src = "https://link.msgsndr.com/js/form_embed.js";
-    s.onload = s.onerror = function () { resizerLoaded = true; resizerReady = !!window.iFrameResize; var q = queue; queue = []; q.forEach(function (f) { f(resizerReady); }); };
-    document.head.appendChild(s);
+  var modal = document.getElementById("book-modal");
+  if (!opts.length || !modal) return;
+  var frame = document.getElementById("book-modal-frame");
+  var title = document.getElementById("book-modal-title");
+  var base = frame.getAttribute("data-base");
+  var lastBtn = null;
+  function open(btn) {
+    lastBtn = btn;
+    title.textContent = btn.getAttribute("data-label");
+    var src = base + btn.getAttribute("data-cal");
+    if (frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+    modal.hidden = false;
+    document.body.classList.add("book-open");
+    modal.querySelector(".book-modal-close").focus();
   }
-  function pick(btn, scroll) {
-    var key = btn.getAttribute("data-key");
-    opts.forEach(function (o) { var on = o === btn; o.classList.toggle("active", on); o.setAttribute("aria-checked", on ? "true" : "false"); });
-    panes.forEach(function (p) {
-      var on = p.getAttribute("data-key") === key;
-      p.classList.toggle("is-hidden", !on);
-      if (on && !p.getAttribute("data-loaded")) {
-        p.setAttribute("data-loaded", "1");
-        withResizer(function (ok) {
-          var f = document.createElement("iframe");
-          f.className = "book-iframe";
-          f.title = p.getAttribute("data-title");
-          f.setAttribute("scrolling", "no");
-          f.id = p.getAttribute("data-src").split("/").pop() + "_" + Date.now(); /* GHL matches its calendar by this id */
-          f.src = p.getAttribute("data-src");
-          p.appendChild(f);
-          if (ok) { try { window.iFrameResize({ checkOrigin: false }, f); } catch (err) {} }
-        });
-      }
-    });
-    wrap.classList.add("has-choice");
-    if (scroll) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove("book-open");
+    if (lastBtn) lastBtn.focus();
   }
-  /* GHL tells us how tall the calendar is */
-  window.addEventListener("message", function (e) {
-    if (!/leadconnectorhq|msgsndr/.test(e.origin)) return;
-    var d = e.data, h = 0;
-    if (Array.isArray(d) && d[0] === "highlevel.setHeight" && d[1]) h = d[1].height;
-    if (!h) return;
-    document.querySelectorAll(".book-iframe").forEach(function (f) {
-      if (f.contentWindow === e.source) { f.style.height = (h + 10) + "px"; f.style.minHeight = "0"; }
-    });
-  });
-  opts.forEach(function (btn) {
-    btn.addEventListener("click", function () { pick(btn, true); });
-  });
+  opts.forEach(function (btn) { btn.addEventListener("click", function () { open(btn); }); });
+  modal.querySelectorAll("[data-close]").forEach(function (el) { el.addEventListener("click", close); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) close(); });
   var want = (location.hash.split("-")[1] || new URLSearchParams(location.search).get("meeting") || "").toLowerCase();
-  opts.forEach(function (btn) { if (btn.getAttribute("data-key") === want) pick(btn, false); });
+  opts.forEach(function (btn) { if (btn.getAttribute("data-key") === want) open(btn); });
 })();

@@ -601,40 +601,40 @@ a.c-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: 
 
 /* ======== Booking (contact page) ======== */
 .book-section { background: linear-gradient(180deg, var(--bg) 0%, #fff 100%); }
-.book-section .container { max-width: 1560px; }
-.book-card { background: #fff; border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow); border: 1px solid var(--line); max-width: 1520px; margin: 0 auto; position: relative; overflow: hidden; }
+.book-card { background: #fff; border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow); border: 1px solid var(--line); max-width: 1040px; margin: 0 auto; position: relative; overflow: hidden; }
 .book-card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold-500), var(--blue-500)); }
 .book-step { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink); font-size: 1.08rem; margin: 6px 0 18px; }
 .book-step .step-no { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--navy-900); color: var(--gold-400); font-size: .9rem; flex: none; }
-.book-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px; }
-.book-card > .book-step, .book-card > .book-options { max-width: 1040px; margin-left: auto; margin-right: auto; }
-.book-card > .book-step { margin-top: 6px; }
-.book-frame { margin: 0 -40px; border-left: 0; border-right: 0; border-radius: 0; }
+.book-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .book-opt { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left; padding: 20px 18px; border-radius: var(--radius); border: 2px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: var(--text); transition: border-color .25s, box-shadow .25s, transform .25s var(--ease); }
-.book-opt:hover { border-color: var(--blue-500); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-.book-opt .ico { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--blue-100); color: var(--blue-600); transition: background .25s, color .25s; }
+.book-opt:hover, .book-opt:focus-visible { border-color: var(--navy-900); transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(6,18,56,.45); }
+.book-opt .ico { width: 46px; height: 46px; flex: none; border-radius: 13px; display: grid; place-items: center; background: var(--blue-100); color: var(--blue-600); transition: background .25s, color .25s; }
 .book-opt .ico svg { width: 22px; height: 22px; }
+.book-opt:hover .ico { background: linear-gradient(135deg, var(--navy-800), var(--blue-500)); color: #fff; }
 .book-opt strong { display: block; color: var(--ink); font-size: 1.02rem; margin-bottom: 4px; }
 .book-opt small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.4; }
-.book-opt .tick { position: absolute; top: 14px; right: 14px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-500); color: var(--navy-950); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .25s var(--ease); }
-.book-opt .tick svg { width: 14px; height: 14px; }
-.book-opt.active { border-color: var(--navy-900); box-shadow: 0 14px 30px -16px rgba(6,18,56,.45); }
-.book-opt.active .ico { background: linear-gradient(135deg, var(--navy-800), var(--blue-500)); color: #fff; }
-.book-opt.active .tick { opacity: 1; transform: scale(1); }
-.book-frame { position: relative; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; overflow: hidden; }
-.book-frame.has-choice { min-height: 0; }
-.book-frame { scroll-margin-top: 150px; }
-.book-empty { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 48px 24px; color: var(--muted); font-weight: 500; text-align: center; background: var(--bg); }
-.book-empty svg { width: 20px; height: 20px; transform: rotate(-90deg); color: var(--blue-500); flex: none; }
-.book-frame.has-choice .book-empty { display: none; }
-.book-pane { position: relative; z-index: 1; }
-.book-pane.is-hidden { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; pointer-events: none; z-index: 0; height: 0; overflow: hidden; }
-.book-frame .book-iframe { display: block; width: 100%; min-height: 720px; border: 0; overflow: hidden; position: relative; z-index: 1; background: transparent; }
+.book-opt .go { position: absolute; top: 18px; right: 16px; color: var(--gold-600); transition: transform .25s var(--ease); }
+.book-opt .go svg { width: 18px; height: 18px; }
+.book-opt:hover .go { transform: translateX(4px); }
+.book-note { display: flex; align-items: center; gap: 8px; justify-content: center; margin: 26px 0 0; font-size: .88rem; color: var(--muted); }
+.book-note svg { width: 16px; height: 16px; flex: none; }
+/* pop-up calendar */
+.book-modal[hidden] { display: none; }
+.book-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.book-modal-backdrop { position: absolute; inset: 0; background: rgba(3,10,36,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.book-modal-box { position: relative; width: min(1100px, 100%); height: min(860px, 100%); background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; animation: bookpop .3s var(--ease); }
+@keyframes bookpop { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.book-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--navy-900); color: #fff; }
+.book-modal-head small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-400); font-weight: 600; margin-bottom: 2px; }
+.book-modal-head strong { font-size: 1.15rem; }
+.book-modal-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; flex: none; }
+.book-modal-close:hover { background: rgba(255,255,255,.12); }
+.book-modal-body { position: relative; flex: 1; }
+.book-modal-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; z-index: 1; }
 .book-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-weight: 500; }
 .book-loading i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--blue-500); animation: bookspin .8s linear infinite; }
 @keyframes bookspin { to { transform: rotate(360deg); } }
-.book-note { display: flex; align-items: center; gap: 8px; justify-content: center; margin: 18px 0 0; font-size: .88rem; color: var(--muted); }
-.book-note svg { width: 16px; height: 16px; flex: none; }
+body.book-open { overflow: hidden; }
 .contact-cards.four { grid-template-columns: repeat(4, 1fr); }
 .contact-cards.four .c-card { flex-direction: column; align-items: flex-start; }
 .contact-cards.four .c-card strong { font-size: 1rem; }
@@ -644,14 +644,12 @@ a.c-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: 
 }
 @media (max-width: 640px) {
   .book-card { padding: 22px 16px; }
-  .book-frame { margin: 0 -16px; }
-  .book-frame .book-iframe { min-height: 900px; }
   .book-options { grid-template-columns: 1fr; gap: 10px; }
-  .book-opt { flex-direction: row; align-items: center; padding: 14px 46px 14px 16px; }
-  .book-opt .tick { top: 50%; margin-top: -12px; }
+  .book-opt { flex-direction: row; align-items: center; padding: 14px 44px 14px 16px; }
+  .book-opt .go { top: 50%; margin-top: -9px; }
+  .book-modal { padding: 0; }
+  .book-modal-box { width: 100%; height: 100%; border-radius: 0; }
+  .book-modal-head { padding: 14px 16px; }
   .contact-cards.four { grid-template-columns: 1fr; }
   .contact-cards.four .c-card { flex-direction: row; align-items: center; }
 }
-.book-pane:not(.is-hidden) { min-height: 220px; }
-.book-pane:not(.is-hidden)::before { content: "Loading available times…"; position: absolute; left: 0; right: 0; top: 90px; text-align: center; color: var(--muted); font-weight: 500; z-index: 0; }
-.book-pane .book-iframe { position: relative; z-index: 1; background: #fff; }
