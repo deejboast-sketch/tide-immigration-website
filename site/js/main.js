@@ -233,7 +233,7 @@
     else if (typeof d === "string" && d.indexOf("[iFrameSizer]") === 0) h = parseInt(d.split(":")[1], 10);
     if (!h) return;
     document.querySelectorAll(".book-iframe").forEach(function (f) {
-      if (f.contentWindow === e.source) f.style.height = (h + 10) + "px";
+      if (f.contentWindow === e.source) { f.style.height = (h + 10) + "px"; f.style.minHeight = "0"; }
     });
   });
   opts.forEach(function (btn) {
