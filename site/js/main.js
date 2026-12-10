@@ -201,18 +201,41 @@
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
 
-/* Booking: show the GHL calendar for the chosen meeting type */
+/* Booking: load the GHL calendar for the chosen meeting type */
 (function () {
   var opts = document.querySelectorAll(".book-opt");
-  var frames = document.querySelectorAll(".book-pane");
-  if (!opts.length || !frames.length) return;
+  var panes = document.querySelectorAll(".book-pane");
+  if (!opts.length || !panes.length) return;
+  var wrap = panes[0].parentNode;
   function pick(btn, scroll) {
     var key = btn.getAttribute("data-key");
     opts.forEach(function (o) { var on = o === btn; o.classList.toggle("active", on); o.setAttribute("aria-checked", on ? "true" : "false"); });
-    frames.forEach(function (f) { f.classList.toggle("is-hidden", f.getAttribute("data-key") !== key); });
-    frames[0].parentNode.classList.add("has-choice");
-    if (scroll) frames[0].parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+    panes.forEach(function (p) {
+      var on = p.getAttribute("data-key") === key;
+      p.classList.toggle("is-hidden", !on);
+      if (on && !p.querySelector("iframe")) {
+        var f = document.createElement("iframe");
+        f.className = "book-iframe";
+        f.title = p.getAttribute("data-title");
+        f.setAttribute("scrolling", "no");
+        f.src = p.getAttribute("data-src");
+        p.appendChild(f);
+      }
+    });
+    wrap.classList.add("has-choice");
+    if (scroll) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  /* GHL tells us how tall the calendar is */
+  window.addEventListener("message", function (e) {
+    if (!/leadconnectorhq|msgsndr/.test(e.origin)) return;
+    var d = e.data, h = 0;
+    if (Array.isArray(d) && d[0] === "highlevel.setHeight" && d[1]) h = d[1].height;
+    else if (typeof d === "string" && d.indexOf("[iFrameSizer]") === 0) h = parseInt(d.split(":")[1], 10);
+    if (!h) return;
+    document.querySelectorAll(".book-iframe").forEach(function (f) {
+      if (f.contentWindow === e.source) f.style.height = (h + 10) + "px";
+    });
+  });
   opts.forEach(function (btn) {
     btn.addEventListener("click", function () { pick(btn, true); });
   });
