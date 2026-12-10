@@ -229,7 +229,7 @@
         f.className = "book-iframe";
         f.title = p.getAttribute("data-title");
         f.setAttribute("scrolling", "no");
-        f.id = "tide-booking-" + p.getAttribute("data-key");
+        f.id = p.getAttribute("data-src").split("/").pop() + "_" + Date.now(); /* GHL matches its calendar by this id */
         f.src = p.getAttribute("data-src");
         p.appendChild(f);
         withResizer(function () { try { window.iFrameResize({ checkOrigin: false }, f); } catch (err) {} });
