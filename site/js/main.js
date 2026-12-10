@@ -244,7 +244,7 @@
   }
   /* GHL tells us how tall the calendar is */
   window.addEventListener("message", function (e) {
-    if (resizerReady || !/leadconnectorhq|msgsndr/.test(e.origin)) return;
+    if (!/leadconnectorhq|msgsndr/.test(e.origin)) return;
     var d = e.data, h = 0;
     if (Array.isArray(d) && d[0] === "highlevel.setHeight" && d[1]) h = d[1].height;
     if (!h) return;
