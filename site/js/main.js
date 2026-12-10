@@ -200,3 +200,27 @@
   /* Year */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* Booking: switch GHL calendar by meeting type */
+(function () {
+  var opts = document.querySelectorAll(".book-opt");
+  var frame = document.querySelector(".book-iframe");
+  if (!opts.length || !frame) return;
+  var base = frame.getAttribute("data-base");
+  function pick(btn, scroll) {
+    opts.forEach(function (o) { o.classList.remove("active"); o.setAttribute("aria-checked", "false"); });
+    btn.classList.add("active"); btn.setAttribute("aria-checked", "true");
+    var cal = btn.getAttribute("data-cal");
+    if (frame.src.indexOf(cal) === -1) {
+      frame.id = cal + "_book";
+      frame.style.height = "";
+      frame.src = base + cal;
+    }
+    if (scroll) frame.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  opts.forEach(function (btn) {
+    btn.addEventListener("click", function () { pick(btn, window.innerWidth < 640); });
+  });
+  var want = (location.hash.split("-")[1] || new URLSearchParams(location.search).get("meeting") || "").toLowerCase();
+  opts.forEach(function (btn) { if (btn.getAttribute("data-key") === want) pick(btn, false); });
+})();

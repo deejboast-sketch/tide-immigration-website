@@ -16,6 +16,13 @@ const SITE = {
   email: "enquiries@tideimmigration.com",
   complaintsEmail: "complaints@tideimmigration.com",
   googleReviewsUrl: "", // paste your Google Business reviews link to show a "Read more on Google" button
+  bookingBase: "https://api.leadconnectorhq.com/widget/booking/",
+  booking: [
+    { key: "online", label: "Online meeting", sub: "Video call from anywhere in the UK or overseas", cal: "byBx3VqPsVOQMs92WT7n", icon: "globe" },
+    { key: "watford", label: "Watford office", sub: "Iveco House, Watford WD17 1ET", cal: "J0UE82FfY8CYiegMrOQd", icon: "pin" },
+    { key: "manchester", label: "Manchester office", sub: "Peter House, Oxford St, M1 5AN", cal: "Y6qBew6QTg2vqHJDY1Sp", icon: "pin" },
+    { key: "slough", label: "Slough office", sub: "268 Bath Rd, Slough SL1 4DX", cal: "kj86eshbcbIQy6QWQhkY", icon: "pin" },
+  ],
   hours: "Mon–Fri 9:00–18:00 · Sat 10:00–14:00",
   offices: [
     { name: "Watford Office", lines: ["Iveco House", "Watford WD17 1ET, UK"], map: "Iveco House, Watford WD17 1ET" },
@@ -369,7 +376,7 @@ pages.push({
       <p>Tell us about your situation and we'll explain your options — no obligation.</p>
       <a class="contact-tile" href="${SITE.phoneHref}"><span class="ico gold">${I.phone}</span><span><small>Call the office</small><strong>${SITE.phoneDisplay}</strong></span><span class="arrow">${I.arrow}</span></a>
       <a class="contact-tile" href="${WA_LINK()}" target="_blank" rel="noopener"><span class="ico wa">${I.wa}</span><span><small>WhatsApp</small><strong>${SITE.waDisplay}</strong></span><span class="arrow">${I.arrow}</span></a>
-      <a class="contact-tile" href="${root}contact.html"><span class="ico blue">${I.mail}</span><span><small>Send an enquiry</small><strong>Contact form</strong></span><span class="arrow">${I.arrow}</span></a>
+      <a class="contact-tile" href="${root}contact.html#book"><span class="ico blue">${I.clock}</span><span><small>Online or in the office</small><strong>Book a consultation</strong></span><span class="arrow">${I.arrow}</span></a>
       <div class="hours">${I.clock} ${SITE.hours}</div>
     </aside>
   </div>
@@ -653,9 +660,9 @@ for (const [slug, s] of Object.entries(services)) {
         <ul class="links">${relatedList.map((r) => `<li><a href="${svcUrl(root, r)}">${esc(services[r].title)} ${I.arrow}</a></li>`).join("")}</ul>
       </div>
       <div class="side-card">
-        <h3>Prefer to write?</h3>
-        <p>Send us the details of your case and we'll come back to you.</p>
-        <a class="btn btn-outline btn-block" href="${root}contact.html?service=${slug}">${I.mail} Send an enquiry</a>
+        <h3>Book a consultation</h3>
+        <p>Choose an online meeting or a visit to our Watford, Manchester or Slough office, and pick a time that suits you.</p>
+        <a class="btn btn-gold btn-block" href="${root}contact.html#book">${I.clock} Book a consultation</a>
       </div>
     </aside>
   </div>
@@ -840,39 +847,36 @@ pages.push({
     <ol class="breadcrumb"><li><a href="${root}index.html">Home</a></li><li>Contact</li></ol>
     <span class="eyebrow gold">Contact</span>
     <h1>Let's talk about your <span class="serif">future</span></h1>
-    <p class="lead">The quickest way to reach us is to call the office or send a WhatsApp message. You can also send an enquiry below.</p>
+    <p class="lead">Book a consultation online or at one of our offices, or call or WhatsApp us — whatever suits you best.</p>
   </div>
   ${waves}
 </section>
-<section class="section">
-  <div class="container contact-grid">
-    <div>
-      <div class="contact-cards">
-        <a class="c-card reveal" href="${SITE.phoneHref}"><span class="ico gold">${I.phone}</span><span><small>Call the office</small><strong>${SITE.phoneDisplay}</strong></span></a>
-        <a class="c-card reveal d1" href="${WA_LINK()}" target="_blank" rel="noopener"><span class="ico wa">${I.wa}</span><span><small>WhatsApp</small><strong>${SITE.waDisplay}</strong></span></a>
-        <a class="c-card reveal d2" href="mailto:${SITE.email}"><span class="ico blue">${I.mail}</span><span><small>Email</small><strong>${SITE.email}</strong></span></a>
-        <div class="c-card reveal d3"><span class="ico blue">${I.clock}</span><span><small>Opening hours</small><strong>${SITE.hours}</strong></span></div>
+<section class="section book-section" id="book">
+  <div class="container">
+    <div class="section-head center" style="margin-bottom:36px"><span class="eyebrow center">Book a consultation</span><h2>Choose how you'd like to <span class="serif">meet</span></h2><p>Pick an online meeting or one of our offices, then choose a time that suits you. You'll get a confirmation by email straight away.</p></div>
+    <div class="book-card reveal">
+      <div class="book-step"><span class="step-no">1</span><span>Where would you like to meet?</span></div>
+      <div class="book-options" role="radiogroup" aria-label="Meeting type">
+        ${SITE.booking.map((b, i) => `<button type="button" class="book-opt${i === 0 ? " active" : ""}" role="radio" aria-checked="${i === 0}" data-cal="${b.cal}" data-key="${b.key}"><span class="ico">${I[b.icon]}</span><span class="txt"><strong>${b.label}</strong><small>${b.sub}</small></span><span class="tick">${I.check}</span></button>`).join("")}
       </div>
+      <div class="book-step"><span class="step-no">2</span><span>Choose a date and time</span></div>
+      <div class="book-frame">
+        <div class="book-loading"><i></i>Loading available times…</div>
+        <iframe id="${SITE.booking[0].cal}_book" class="book-iframe" data-base="${SITE.bookingBase}" title="Book a consultation with Tide Immigration" src="${SITE.bookingBase}${SITE.booking[0].cal}" scrolling="no"></iframe>
+      </div>
+      <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+      <p class="book-note">${I.lock}<span>Your details are only used to arrange your consultation. See our <a href="${root}privacy.html">privacy policy</a>.</span></p>
     </div>
-    <div class="form-card reveal d1">
-      <h2 style="font-size:1.7rem">Send an enquiry</h2>
-      <p style="color:var(--muted)">Fill in your details and choose how to send — straight to our WhatsApp or by email.</p>
-      <form id="enquiry-form" novalidate>
-        <div class="form-row">
-          <div class="field"><label for="f-name">Full name *</label><input id="f-name" name="name" autocomplete="name" required><span class="err">Please enter your name</span></div>
-          <div class="field"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err">Please enter a phone number</span></div>
-        </div>
-        <div class="form-row">
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"><span class="err">Please enter a valid email</span></div>
-          <div class="field"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Not sure yet</option>${serviceOptions}</select></div>
-        </div>
-        <div class="field"><label for="f-message">How can we help?</label><textarea id="f-message" name="message" placeholder="Briefly describe your situation…"></textarea></div>
-        <div class="form-actions">
-          <button class="btn btn-wa" type="submit" value="whatsapp">${I.wa} Send via WhatsApp</button>
-          <button class="btn btn-navy" type="submit" value="email">${I.mail} Send via email</button>
-        </div>
-        <p class="form-note">By sending an enquiry you agree to us contacting you about it. See our <a href="${root}privacy.html">privacy policy</a>.</p>
-      </form>
+  </div>
+</section>
+<section class="section-sm">
+  <div class="container">
+    <div class="section-head center" style="margin-bottom:30px"><span class="eyebrow center">Prefer to talk first?</span><h2>Get in touch</h2></div>
+    <div class="contact-cards four">
+      <a class="c-card reveal" href="${SITE.phoneHref}"><span class="ico gold">${I.phone}</span><span><small>Call the office</small><strong>${SITE.phoneDisplay}</strong></span></a>
+      <a class="c-card reveal d1" href="${WA_LINK()}" target="_blank" rel="noopener"><span class="ico wa">${I.wa}</span><span><small>WhatsApp</small><strong>Message us</strong></span></a>
+      <a class="c-card reveal d2" href="mailto:${SITE.email}"><span class="ico blue">${I.mail}</span><span><small>Email</small><strong>${SITE.email}</strong></span></a>
+      <div class="c-card reveal d3"><span class="ico blue">${I.clock}</span><span><small>Opening hours</small><strong>${SITE.hours}</strong></span></div>
     </div>
   </div>
 </section>
