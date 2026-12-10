@@ -206,6 +206,7 @@
   var opts = document.querySelectorAll(".book-opt");
   var modal = document.getElementById("book-modal");
   if (!opts.length || !modal) return;
+  document.body.appendChild(modal); /* keep the pop-up above everything */
   var frame = document.getElementById("book-modal-frame");
   var title = document.getElementById("book-modal-title");
   var base = frame.getAttribute("data-base");
