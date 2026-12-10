@@ -207,6 +207,17 @@
   var panes = document.querySelectorAll(".book-pane");
   if (!opts.length || !panes.length) return;
   var wrap = panes[0].parentNode;
+  /* GHL's own embed helper keeps each calendar the right size */
+  var resizerReady = false, queue = [];
+  function withResizer(fn) {
+    if (resizerReady) return fn();
+    queue.push(fn);
+    if (queue.length > 1) return;
+    var s = document.createElement("script");
+    s.src = "https://link.msgsndr.com/js/form_embed.js";
+    s.onload = s.onerror = function () { resizerReady = !!window.iFrameResize; var q = queue; queue = []; if (resizerReady) q.forEach(function (f) { f(); }); };
+    document.head.appendChild(s);
+  }
   function pick(btn, scroll) {
     var key = btn.getAttribute("data-key");
     opts.forEach(function (o) { var on = o === btn; o.classList.toggle("active", on); o.setAttribute("aria-checked", on ? "true" : "false"); });
@@ -218,8 +229,10 @@
         f.className = "book-iframe";
         f.title = p.getAttribute("data-title");
         f.setAttribute("scrolling", "no");
+        f.id = "tide-booking-" + p.getAttribute("data-key");
         f.src = p.getAttribute("data-src");
         p.appendChild(f);
+        withResizer(function () { try { window.iFrameResize({ checkOrigin: false }, f); } catch (err) {} });
       }
     });
     wrap.classList.add("has-choice");
@@ -227,10 +240,9 @@
   }
   /* GHL tells us how tall the calendar is */
   window.addEventListener("message", function (e) {
-    if (!/leadconnectorhq|msgsndr/.test(e.origin)) return;
+    if (resizerReady || !/leadconnectorhq|msgsndr/.test(e.origin)) return;
     var d = e.data, h = 0;
     if (Array.isArray(d) && d[0] === "highlevel.setHeight" && d[1]) h = d[1].height;
-    else if (typeof d === "string" && d.indexOf("[iFrameSizer]") === 0) h = parseInt(d.split(":")[1], 10);
     if (!h) return;
     document.querySelectorAll(".book-iframe").forEach(function (f) {
       if (f.contentWindow === e.source) { f.style.height = (h + 10) + "px"; f.style.minHeight = "0"; }
