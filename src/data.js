@@ -681,7 +681,7 @@ const faqs = [
   ]},
   { group: "About Tide Immigration", items: [
     ["Are you regulated?", "Yes. Tide Immigration Services is regulated by the Immigration Advice Authority (IAA), the body that oversees immigration advisers in the UK."],
-    ["Where are your offices?", "We have offices in Watford (Iveco House, Watford WD17 1ET) and Slough (268 Bath Rd, Slough SL1 4DX). Meetings are by appointment."],
+    ["Where are your offices?", "We have offices in Watford (Iveco House, Watford WD17 1ET), Slough (268 Bath Rd, Slough SL1 4DX) and Manchester (Spaces / Regus, Peter House, Oxford St, Manchester M1 5AN). Meetings are by appointment."],
     ["Do you work with businesses?", "Yes. We help employers obtain and manage sponsor licences, recruit international talent and stay compliant."],
   ]},
 ];

@@ -433,7 +433,7 @@ a.c-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: 
 .field.invalid input, .field.invalid select { border-color: #e17055; }
 .field.invalid .err { display: block; }
 
-.office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.office-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .office { border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--line); }
 .office iframe { width: 100%; height: 260px; border: 0; display: block; filter: saturate(.85); }
 .office-body { padding: 26px 28px; display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; }

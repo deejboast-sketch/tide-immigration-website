@@ -20,6 +20,7 @@ const SITE = {
   offices: [
     { name: "Watford Office", lines: ["Iveco House", "Watford WD17 1ET, UK"], map: "Iveco House, Watford WD17 1ET" },
     { name: "Slough Office", lines: ["268 Bath Rd", "Slough SL1 4DX"], map: "268 Bath Rd, Slough SL1 4DX" },
+    { name: "Manchester Office", lines: ["Spaces / Regus, Peter House", "Oxford St, Manchester M1 5AN"], map: "Peter House, Oxford St, Manchester M1 5AN" },
   ],
 };
 const WA_LINK = (text) => `https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(text || "Hello Tide Immigration, I would like some advice about my visa.")}`;
@@ -120,7 +121,7 @@ function header(root, active) {
   <div class="container">
     <div class="topbar-left">
       <span class="iaa-mini">Regulated by the Immigration Advice Authority</span>
-      <span class="hide-sm">${I.pin}Watford &amp; Slough offices</span>
+      <span class="hide-sm">${I.pin}Watford, Slough &amp; Manchester offices</span>
     </div>
     <div class="topbar-right">
       <a href="mailto:${SITE.email}">${I.mail}${SITE.email}</a>
@@ -240,6 +241,7 @@ function page({ root = "", file, title, description, active, body, schema }) {
     address: [
       { "@type": "PostalAddress", streetAddress: "Iveco House", addressLocality: "Watford", postalCode: "WD17 1ET", addressCountry: "GB" },
       { "@type": "PostalAddress", streetAddress: "268 Bath Rd", addressLocality: "Slough", postalCode: "SL1 4DX", addressCountry: "GB" },
+      { "@type": "PostalAddress", streetAddress: "Spaces / Regus, Peter House, Oxford St", addressLocality: "Manchester", postalCode: "M1 5AN", addressCountry: "GB" },
     ],
   };
   return `<!DOCTYPE html>
@@ -341,7 +343,7 @@ const pages = [];
 /* ---- Home ---- */
 pages.push({
   file: "index.html",
-  title: "Tide Immigration Services | UK Immigration Advisers in Watford & Slough",
+  title: "Tide Immigration Services | UK Immigration Advisers in Watford, Slough & Manchester",
   description: "IAA-regulated UK immigration advisers helping individuals, families and businesses with visas, settlement, citizenship and sponsor licences. Call 020 4621 5752.",
   active: "home",
   body: (root) => `
@@ -357,7 +359,7 @@ pages.push({
       </div>
       <div class="hero-trust">
         <div>${I.shield} IAA regulated advisers</div>
-        <div>${I.pin} Offices in Watford &amp; Slough</div>
+        <div>${I.pin} Offices in Watford, Slough &amp; Manchester</div>
         <div>${I.globe} Clients across the UK &amp; overseas</div>
       </div>
     </div>
@@ -377,7 +379,7 @@ pages.push({
 <div class="container">
   <div class="stats reveal">
     <div class="stat"><strong>20<em>+</em></strong><span>Visa &amp; immigration services</span></div>
-    <div class="stat"><strong>2</strong><span>Offices — Watford &amp; Slough</span></div>
+    <div class="stat"><strong>3</strong><span>Offices — Watford, Slough &amp; Manchester</span></div>
     <div class="stat"><strong>1:1</strong><span>Dedicated adviser on every case</span></div>
     <div class="stat"><strong>Fixed</strong><span>Transparent fees agreed upfront</span></div>
   </div>
@@ -516,7 +518,7 @@ ${reviewsSection()}
   <div class="container">
     <div class="section-head center" style="margin-bottom:40px">
       <span class="eyebrow center">Visit us</span>
-      <h2>Two offices, <span class="serif">one team</span></h2>
+      <h2>Three offices, <span class="serif">one team</span></h2>
       <p>Meetings at our offices are by appointment. Phone, video and WhatsApp consultations are available UK-wide and overseas.</p>
     </div>
     ${officeGrid()}
@@ -667,7 +669,7 @@ ${ctaBand(root)}
 pages.push({
   file: "about.html",
   title: "About Us | Tide Immigration Services",
-  description: "Tide Immigration Services is an IAA-regulated UK immigration practice with offices in Watford and Slough, guiding individuals, families and businesses.",
+  description: "Tide Immigration Services is an IAA-regulated UK immigration practice with offices in Watford, Slough and Manchester, guiding individuals, families and businesses.",
   active: "about",
   body: (root) => `
 <section class="page-hero">
@@ -718,7 +720,7 @@ ${reviewsSection(true)}
 </section>
 <section class="section-sm section-alt">
   <div class="container">
-    <div class="section-head center" style="margin-bottom:40px"><span class="eyebrow center">Our offices</span><h2>Watford &amp; Slough</h2></div>
+    <div class="section-head center" style="margin-bottom:40px"><span class="eyebrow center">Our offices</span><h2>Watford, Slough &amp; Manchester</h2></div>
     ${officeGrid()}
   </div>
 </section>
@@ -830,7 +832,7 @@ const serviceOptions = Object.entries(services).map(([k, v]) => `<option value="
 pages.push({
   file: "contact.html",
   title: "Contact Us | Tide Immigration Services — 020 4621 5752",
-  description: "Call Tide Immigration on 020 4621 5752, WhatsApp +44 20 4621 5752, or visit our Watford and Slough offices.",
+  description: "Call Tide Immigration on 020 4621 5752, WhatsApp us, or visit our Watford, Slough and Manchester offices.",
   active: "contact",
   body: (root) => `
 <section class="page-hero">
