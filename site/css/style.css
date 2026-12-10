@@ -623,7 +623,7 @@ a.c-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: 
 .book-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .book-modal-backdrop { position: absolute; inset: 0; background: rgba(3,10,36,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .book-modal-box { position: relative; width: min(1100px, 100%); height: min(860px, 100%); background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; animation: bookpop .3s var(--ease); }
-@keyframes bookpop { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes bookpop { from { transform: translateY(16px); } to { transform: none; } }
 .book-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--line); background: var(--navy-900); color: #fff; }
 .book-modal-head small { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-400); font-weight: 600; margin-bottom: 2px; }
 .book-modal-head strong { font-size: 1.15rem; }
