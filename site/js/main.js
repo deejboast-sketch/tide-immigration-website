@@ -204,7 +204,7 @@
 /* Booking: show the GHL calendar for the chosen meeting type */
 (function () {
   var opts = document.querySelectorAll(".book-opt");
-  var frames = document.querySelectorAll(".book-iframe");
+  var frames = document.querySelectorAll(".book-pane");
   if (!opts.length || !frames.length) return;
   function pick(btn, scroll) {
     var key = btn.getAttribute("data-key");

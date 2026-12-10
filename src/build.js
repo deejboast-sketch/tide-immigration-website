@@ -862,7 +862,7 @@ pages.push({
       <div class="book-step"><span class="step-no">2</span><span>Choose a date and time</span></div>
       <div class="book-frame">
         <div class="book-loading"><i></i>Loading available times…</div>
-        ${SITE.booking.map((b, i) => `<iframe id="tide-booking-${b.key}" class="book-iframe${i === 0 ? "" : " is-hidden"}" data-key="${b.key}" title="Book a consultation: ${b.label}" src="${SITE.bookingBase}${b.cal}" scrolling="no"></iframe>`).join("")}
+        ${SITE.booking.map((b, i) => `<div class="book-pane${i === 0 ? "" : " is-hidden"}" data-key="${b.key}"><iframe id="tide-booking-${b.key}" class="book-iframe" title="Book a consultation: ${b.label}" src="${SITE.bookingBase}${b.cal}" scrolling="no"></iframe></div>`).join("")}
       </div>
       <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
       <p class="book-note">${I.lock}<span>Your details are only used to arrange your consultation. See our <a href="${root}privacy.html">privacy policy</a>.</span></p>
