@@ -652,3 +652,6 @@ a.c-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: 
   .contact-cards.four { grid-template-columns: 1fr; }
   .contact-cards.four .c-card { flex-direction: row; align-items: center; }
 }
+.book-pane:not(.is-hidden) { min-height: 220px; }
+.book-pane:not(.is-hidden)::before { content: "Loading available times…"; position: absolute; left: 0; right: 0; top: 90px; text-align: center; color: var(--muted); font-weight: 500; z-index: 0; }
+.book-pane .book-iframe { position: relative; z-index: 1; background: #fff; }

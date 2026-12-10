@@ -209,13 +209,14 @@
   var wrap = panes[0].parentNode;
   /* GHL's own embed helper keeps each calendar the right size */
   var resizerReady = false, queue = [];
+  var resizerLoaded = false;
   function withResizer(fn) {
-    if (resizerReady) return fn();
+    if (resizerLoaded) return fn(resizerReady);
     queue.push(fn);
     if (queue.length > 1) return;
     var s = document.createElement("script");
     s.src = "https://link.msgsndr.com/js/form_embed.js";
-    s.onload = s.onerror = function () { resizerReady = !!window.iFrameResize; var q = queue; queue = []; if (resizerReady) q.forEach(function (f) { f(); }); };
+    s.onload = s.onerror = function () { resizerLoaded = true; resizerReady = !!window.iFrameResize; var q = queue; queue = []; q.forEach(function (f) { f(resizerReady); }); };
     document.head.appendChild(s);
   }
   function pick(btn, scroll) {
@@ -224,15 +225,18 @@
     panes.forEach(function (p) {
       var on = p.getAttribute("data-key") === key;
       p.classList.toggle("is-hidden", !on);
-      if (on && !p.querySelector("iframe")) {
-        var f = document.createElement("iframe");
-        f.className = "book-iframe";
-        f.title = p.getAttribute("data-title");
-        f.setAttribute("scrolling", "no");
-        f.id = p.getAttribute("data-src").split("/").pop() + "_" + Date.now(); /* GHL matches its calendar by this id */
-        f.src = p.getAttribute("data-src");
-        p.appendChild(f);
-        withResizer(function () { try { window.iFrameResize({ checkOrigin: false }, f); } catch (err) {} });
+      if (on && !p.getAttribute("data-loaded")) {
+        p.setAttribute("data-loaded", "1");
+        withResizer(function (ok) {
+          var f = document.createElement("iframe");
+          f.className = "book-iframe";
+          f.title = p.getAttribute("data-title");
+          f.setAttribute("scrolling", "no");
+          f.id = p.getAttribute("data-src").split("/").pop() + "_" + Date.now(); /* GHL matches its calendar by this id */
+          f.src = p.getAttribute("data-src");
+          p.appendChild(f);
+          if (ok) { try { window.iFrameResize({ checkOrigin: false }, f); } catch (err) {} }
+        });
       }
     });
     wrap.classList.add("has-choice");
