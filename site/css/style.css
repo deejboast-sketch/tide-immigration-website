@@ -618,6 +618,7 @@ a.c-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: 
 .book-opt.active .ico { background: linear-gradient(135deg, var(--navy-800), var(--blue-500)); color: #fff; }
 .book-opt.active .tick { opacity: 1; transform: scale(1); }
 .book-frame { position: relative; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; overflow: hidden; min-height: 720px; }
+.book-frame .book-iframe.is-hidden { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; z-index: 0; }
 .book-frame .book-iframe { display: block; width: 100%; min-height: 720px; border: 0; overflow: hidden; position: relative; z-index: 1; background: transparent; }
 .book-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-weight: 500; }
 .book-loading i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--blue-500); animation: bookspin .8s linear infinite; }
